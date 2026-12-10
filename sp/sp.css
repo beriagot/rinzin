@@ -1,0 +1,167 @@
+/* スマホ用WEB版だけで読み込む見た目の調整。html に class="sp" が付いているときだけ効く */
+html.sp,html.sp body{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+html.sp #wrap{touch-action:none}
+html.sp #stage{-webkit-touch-callout:none;-webkit-user-select:none}
+html.sp input,html.sp textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;font-size:max(16px,1em)}
+
+/* 縦持ちのときの案内 */
+#spRot{position:fixed;inset:0;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#0c0b09;color:#eee;font-family:'BIZ UDMincho','Hiragino Mincho ProN','Yu Mincho',serif;font-size:18px;letter-spacing:.1em;text-align:center;line-height:1.8}
+#spRot svg{width:72px;height:72px;animation:spRotA 2.4s ease-in-out infinite}
+@keyframes spRotA{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
+
+/* 文章の窓: 右に縦並びのアイコンを置くため、少し幅を詰めて高さを足す */
+html.sp #win{left:40px;width:1110px;bottom:18px;height:240px;padding:30px 40px 14px}
+html.sp #txt{line-height:1.6}
+html.sp #plate{font-size:calc(28px*var(--fsc,1))}
+html.sp #gb{right:130px;bottom:270px;width:260px;height:24px}
+html.sp #gl{right:400px;bottom:271px;font-size:24px}
+
+/* 目・音量・歯車: 窓の右に縦に並べ、指で押せる大きさにする */
+html.sp #menu{left:auto;right:14px;bottom:18px;width:auto;padding:0;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:12px}
+html.sp .sq{width:92px;height:72px}
+html.sp .sq svg{width:40px;height:40px}
+html.sp .sq[data-lbl]:hover::after{display:none}
+/* 歯車のメニュー: 3列のボタンの表にする(ガイドの中身も直接並べる) */
+html.sp #mrow{position:absolute;right:calc(100% + 12px);bottom:0;max-width:none;z-index:9}   /* 選択肢より手前。#menu には z-index を付けない(付けると、タイトルで開く音量の窓がタイトル画面の裏に回る) */
+html.sp #mrow:not([style*="none"]){display:grid!important;grid-template-columns:repeat(3,292px);gap:10px!important;padding:14px;background:rgba(20,22,26,.6);box-shadow:0 4px 18px rgba(0,0,0,.45)}
+html.sp #mrow .mb,html.sp #gsub .mb{font-size:29px;letter-spacing:.02em;padding:0 8px;height:84px;white-space:normal;line-height:1.25;text-align:center}
+html.sp #gwrap,html.sp #gsub{display:contents}
+html.sp #bGuide{display:none}
+/* 音量の窓 */
+html.sp #vol{right:calc(100% + 12px);bottom:0;padding:18px 26px;gap:18px!important}
+html.sp #vol label{gap:18px!important}
+html.sp #vol{gap:4px!important}
+html.sp #vol span{font-size:24px!important;width:86px!important}
+html.sp #vol input{width:330px!important;height:84px}   /* 見た目の線はそのまま、上下の余白まで指で触れるようにする */
+
+/* 右上のハート */
+html.sp #heartBtn{right:14px;top:10px;width:92px;height:68px;border-radius:34px}
+html.sp #heartBtn svg{width:40px;height:40px}
+html.sp #heartBtn::after{display:none}
+html.sp #heartPanel{top:86px;font-size:24px;min-width:280px;padding:12px 20px}
+
+/* 左上の日付・場所・ノルマ */
+html.sp .chip{font-size:25px;left:20px;top:14px}
+html.sp .chip i{height:22px}
+
+/* 選択肢・タイトルのボタン */
+html.sp #choices{left:330px;width:620px;top:114px;gap:16px}
+html.sp #choices .ch{font-size:calc(25px*var(--fsc,1));padding:16px 22px}
+html.sp #choices .ch small{font-size:19px}
+html.sp #ask{font-size:28px;top:74px}
+html.sp #start .ch{width:360px;font-size:26px;padding:12px 22px}
+
+/* 重なって開く画面(セーブ・設定・記録など)は、中身ごと大きくする */
+html.sp .ov .pan{zoom:1.4;max-width:calc(1240px / 1.4);max-height:calc(700px / 1.4)}
+html.sp #ovNov .pan{zoom:1;max-width:none;max-height:none}
+html.sp #tip{font-size:22px;max-width:520px}
+html.sp #conPan{zoom:1.35}
+html.sp #conTab{zoom:1.5}
+html.sp #s4hint{font-size:28px}   /* zoomだと位置と幅まで1.4倍になり、右にずれて見切れる */
+/* ノルマ: 日付・場所の札の右に1行で並べる(位置は sp.js が札の幅に合わせて決める) */
+html.sp #quota{top:14px!important;font-size:24px!important;box-sizing:border-box;align-items:center;padding:0 14px!important;letter-spacing:.04em;white-space:nowrap}
+html.sp #quota i{height:20px}
+
+/* タイトル画面: 小さいボタンを押しやすい大きさにして、重ならないように並べる */
+html.sp #start{gap:14px}
+html.sp #start input{font-size:28px;width:320px;padding:8px 14px}
+html.sp .nmhint{font-size:21px}
+html.sp .nmsub{font-size:17px}
+html.sp .nmsub.ng{font-size:18px}
+html.sp #start>div[style*="font-size:13px"]{font-size:17px!important}
+html.sp #bDlc,html.sp #bXfer,html.sp #bWipe,html.sp #bApp,html.sp #bTtl,html.sp #bUiT{font-size:24px!important;padding:12px 20px}
+html.sp #bDlc{bottom:196px!important}
+html.sp #bXfer{bottom:128px!important}
+html.sp #bWipe{bottom:20px!important}   /* 全データ消去は、ほかの2つから離して置く */
+html.sp #bVolT{width:92px;height:72px}
+html.sp #bUiT{right:126px!important;bottom:20px!important}
+html.sp #bTtl{right:126px!important;bottom:82px!important}
+html.sp #verTxt,html.sp #stLinks{font-size:16px!important}
+
+/* その後の物語の画面 */
+html.sp #ovNov .nvt{font-size:22px;padding:12px 28px}
+html.sp #ovNov .nvt .mb{font-size:20px;padding:8px 14px}
+html.sp #ovNov .pan{width:1240px;height:704px}
+html.sp #ovNov .nvh .mb{font-size:22px;padding:8px 20px}
+html.sp #novT{font-size:26px}
+html.sp #novB{max-width:1060px;line-height:1.9}
+
+/* 全画面が解けたときに出す「全画面に戻す」ボタン(画面の上の真ん中) */
+#spFull{position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:9998;display:none;padding:8px 18px;font:600 15px/1.2 'BIZ UDMincho','Hiragino Mincho ProN','Yu Mincho',serif;letter-spacing:.08em;color:#fff;background:rgba(40,44,50,.88);border:1px solid #9AA1A8;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+
+/* 千貌のコンソール */
+html.sp #conLog .cHelp{background:none;border:none;padding:4px 0 0;margin:0}
+html.sp #conLog .cGoal{font-family:Consolas,'Courier New',monospace;font-size:17px;color:#cfe9cc;margin-bottom:8px}
+html.sp #conLog .cCopy{font-size:17px;padding:7px 24px;margin:0 0 4px}
+html.sp #conIn{color:#ffd76a;font-size:17px}
+html.sp #conPan .cHow{padding:4px 12px 8px;border-top:1px solid #2a4a2a}
+html.sp #conPan .cHow summary{font:14px 'BIZ UDGothic','Hiragino Sans','Yu Gothic',sans-serif;color:#9fe39a;text-decoration:underline;cursor:pointer;padding:2px 0}
+html.sp #conPan .cHowB{max-height:150px;overflow:auto;margin-top:6px;font-size:14px}
+html.sp #conPan .cHowB span{display:block;font:13px/1.6 'BIZ UDGothic','Hiragino Sans','Yu Gothic',sans-serif;color:#fff;margin:6px 0}
+html.sp #conPan .cHowB .cCmd{margin:0;color:#ffd76a}
+html.sp #conRun{font-size:17px;padding:6px 18px}
+html.sp #conLog{max-height:200px!important}
+html.sp #conLog .cMi{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+html.sp #conLog .cMi .cCmd{flex:1;margin:0;color:#ffd76a;font-size:17px}
+html.sp #conLog .cMi .cCopy{flex:none;margin:0}
+
+html.sp #mrow #bSkipMode.on{background:var(--u-sel);color:var(--u-seltext)}   /* 「未読も飛ばす」がONのときは、はっきり色を変える */
+html.sp #choices.spw{left:90px;width:1100px}   /* 選択肢が多いときは横に広げて2列にする */
+html.sp #choices.spw .grid{grid-template-columns:1fr 1fr;width:1100px}
+/* その後の物語の読む画面: 文字・フォント・背景色・BGMの設定を1行に並べる */
+html.sp #ovNov .nvt{flex-wrap:nowrap;gap:0 12px;padding:10px 20px;font-size:19px;white-space:nowrap}
+html.sp #ovNov .nvt .g{gap:3px}
+html.sp #ovNov .nvt .mb{font-size:18px;padding:0 8px;height:40px;line-height:38px}
+
+/* 歯車メニュー(スマホ版): 開いてすぐは「ログ・選択肢まで戻る・スキップ開始 / 文章を隠す・設定・ガイド」。設定とガイドは、押すとメニューの中身が切り替わる。背景は透けない色 */
+html.sp #mrow:not([style*="none"]){background:#1b1d22;grid-template-columns:repeat(3,280px);gap:10px!important;padding:14px 16px}
+html.sp #mrow .mb,html.sp #gsub .mb{font-size:27px;height:76px}
+html.sp #mrow .mb.on{background:var(--u-sel);color:var(--u-seltext)}
+html.sp #mrow .spmh{grid-column:1/-1;color:#d9d4c8;font-size:21px;letter-spacing:.12em;padding:4px 2px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+html.sp #mrow>*,html.sp #mrow #gsub>*{display:none!important}
+html.sp #mrow #gwrap,html.sp #mrow #gsub{display:contents!important}
+html.sp #mrow:not(.spSet):not(.spGuide) :is(#bLog,#bBack,#bSkip,#spHide,#spSet,#spGuide){display:block!important}
+html.sp #mrow.spSet :is(#spmhV,#spmhA,#bSkipMode,#bSkipCh,#spmhO,#bDetail,#bTitle,#spBack){display:block!important}
+html.sp #mrow.spSet #spVolBox{display:flex!important}
+html.sp #mrow.spGuide :is(#spmhG,#bKeys,#bHowG,#bChars,#spBack){display:block!important}
+html.sp #bBack[style*="none"]{opacity:.35;pointer-events:none}   /* 戻れない場面は消さずに薄くする(ほかのボタンの位置がずれないように) */
+html.sp #bLog{order:1}html.sp #bBack{order:2}html.sp #bSkip{order:3}html.sp #spHide{order:4}html.sp #spSet{order:5}html.sp #spGuide{order:6}
+html.sp #spmhV{order:10}html.sp #spVolBox{order:11}html.sp #spmhA{order:12}html.sp #bSkipMode{order:13;grid-column:span 3}html.sp #bSkipCh{order:14;grid-column:span 3}
+html.sp #spmhO{order:15}html.sp #bDetail{order:16}html.sp #bTitle{order:17}html.sp #spmhG{order:20}html.sp #bKeys{order:21}html.sp #bHowG{order:22}html.sp #bChars{order:23}html.sp #spBack{order:30}
+html.sp #mrow #bSkipMode,html.sp #mrow #bSkipCh{height:62px;font-size:25px}
+html.sp #spVolBox{grid-column:1/-1;gap:30px;align-items:center;color:#f1ece0;font-size:24px;padding:4px 6px}
+html.sp #spVolBox label{display:flex;align-items:center;gap:14px;flex:1}
+html.sp #spVolBox input{flex:1;height:40px;accent-color:#e8dcc4}
+/* 会話画面の右側: 目と音量の代わりに、セーブ・ロード(文字のボタン) */
+html.sp #bHideWin,html.sp #bVol{display:none!important}
+html.sp #menu .sptx{font-size:26px;font-weight:600;letter-spacing:.04em}
+/* スキップ中の「■ 停止」: 目・音量・歯車の上に出す(右手の親指で押せる位置) */
+html.sp #skipBadge{position:static;transform:none;height:84px;font-size:26px;padding:0 6px;letter-spacing:.04em;background:#b3263a;color:#fff;border-color:#b3263a}
+html.sp #uiToast{font-size:24px;top:120px;padding:12px 26px}
+html.sp #mrow.spGuide #spBack,html.sp #mrow.spSet #spBack{grid-column:3}   /* 「← もどる」は、設定でもガイドでも右下に置く */
+html.sp #menu .sptx.spOff{opacity:.4}
+
+/* 15日目のお告げ「音量を操作してください」: 設定ボタンと音量の枠を点滅 */
+#spVolBox.hl{border-radius:4px;animation:spvolp 1.1s ease-in-out infinite}   /* 枠の内側だけを光らせる(拡大や外への光でパネルからはみ出さないように) */
+@keyframes spvolp{0%,100%{box-shadow:inset 0 0 0 2px rgba(232,53,43,.65),inset 0 0 6px rgba(255,90,60,.35)}50%{box-shadow:inset 0 0 0 3px #E8352B,inset 0 0 14px rgba(255,90,60,.6)}}
+
+/* スマホ版: ▼は出さない。テキストボックス右下のログを押しやすい大きさに */
+html.sp #more{display:none!important}
+html.sp #bLogW{font-size:24px;padding:10px 22px}
+html.sp #logW{padding:18px 12px 8px 30px}
+
+/* 見やすさ・押しやすさ(2026-12-09) */
+html.sp #wrap{padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}   /* 画面下のホームバーと、テキストボックス・右のボタンを重ねない */
+html.sp .hh{font-size:18px}
+html.sp .nmsub{font-size:19px}
+html.sp #splash span{font-size:22px}
+html.sp #mrow:not(.spSet):not(.spGuide) #bLog{display:none!important}
+html.sp #mrow:not(.spSet):not(.spGuide) #bAuto{display:block!important}
+html.sp #bAuto{order:1}
+html.sp #bLogW{opacity:1;background:rgba(255,255,255,.85);border-width:2px}   /* ログのボタンを見落とさないよう、透けさせずにはっきり出す */
+html.sp #bTitle{order:16}html.sp #bDetail{order:17}   /* 「タイトルへ」を左端に。歯車の「設定」と同じ位置に来ないようにする(連打で押さないように) */
+
+html.sp #bApp{bottom:264px!important}
+html.sp #stLinks{bottom:36px!important;gap:12px!important}
+html.sp #stLinks a{font-size:16px!important;padding:5px 18px!important}
+html.sp #verTxt{bottom:12px!important}
