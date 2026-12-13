@@ -54,6 +54,11 @@ html.sp #start .ch{width:360px;font-size:26px;padding:12px 22px}
 /* 重なって開く画面(セーブ・設定・記録など)は、中身ごと大きくする */
 html.sp .ov .pan{zoom:1.4;max-width:calc(1240px / 1.4);max-height:calc(700px / 1.4)}
 html.sp #ovNov .pan{zoom:1;max-width:none;max-height:none}
+/* iPhoneのSafari・Chromeでは、zoomをかけた枠の中の position:sticky の位置がずれて、「閉じる」の帯が一覧の真ん中に出て本文を隠す。
+   スマホ版は sticky をやめ、帯は枠の一番下に置いて、本文だけをスクロールさせる(遊び方・記録と同じ作り) */
+html.sp #ovLog .pan,html.sp #ovSave .pan,html.sp #ovSet .pan,html.sp #ovGal .pan,html.sp #ovKeys .pan,html.sp #ovChars .pan,html.sp #ovDlc .pan{display:flex;flex-direction:column;overflow:hidden}
+html.sp #logBody,html.sp #saveBody,html.sp #setBody,html.sp #galB,html.sp #keysBody,html.sp #charsBody,html.sp #dlcList{flex:1 1 auto;min-height:0;overflow:auto;padding-right:6px}
+html.sp #ovLog .clwrap,html.sp #ovSave .clwrap,html.sp #ovSet .clwrap,html.sp #ovGal .clwrap,html.sp #ovKeys .clwrap,html.sp #ovChars .clwrap,html.sp #ovDlc .clwrap,html.sp #ovXfer .clwrap{position:static;flex:none;pointer-events:auto}
 html.sp #tip{font-size:22px;max-width:520px}
 html.sp #conPan{zoom:1.35}
 html.sp #conTab{zoom:1.5}
